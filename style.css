@@ -1,0 +1,211 @@
+#micDiagnostics { padding:8px 12px; font-size:0.85rem; color:#444; background:#fafafa; border-top:1px solid #eee; }
+
+/* Highlight diagnostics when attention is needed */
+.mic-diagnostics-highlight {
+  background: linear-gradient(90deg,#fff8e0,#fff);
+  border-left: 4px solid #ffb020;
+  box-shadow: 0 4px 18px rgba(255,176,32,0.06);
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #161a20;
+  margin: 0;
+}
+
+.chatbot-trigger {
+  position: fixed;
+  bottom: 40px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  background: #7c59f7;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.chatbot-popup {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  width: 420px; /* increased width */
+  height: 620px; /* increased height for larger chat */
+  background: linear-gradient(180deg, #1f2228, #121416);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.chatbot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg,#7747f3,#4f8df3);
+  color: #fff;
+  padding: 14px 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+#closeBtn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.chat-window {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+}
+
+.message-content {
+  background: rgba(255,255,255,0.04);
+  color: #e6eef8;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.35;
+  max-width: 82%;
+}
+
+.message.user .message-content {
+  background: linear-gradient(90deg,#0d6efd,#0b5ed7);
+  color: #fff;
+  border-radius: 12px;
+  margin-left: auto;
+}
+
+.chat-input-section {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: linear-gradient(180deg,#15171a,#1c1f23);
+  border-top: 1px solid rgba(255,255,255,0.03);
+  gap: 8px;
+}
+
+#messageInput {
+  flex: 1;
+  min-height: 46px;
+  max-height: 120px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  font-size: 1.02rem;
+  resize: none;
+  outline: none;
+}
+
+#sendBtn {
+  background: linear-gradient(90deg,#5a3df0,#2aa0f4);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.08s ease, box-shadow 0.12s ease;
+  box-shadow: 0 6px 18px rgba(45,83,210,0.18);
+}
+
+#sendBtn:hover {
+  background: #6246c4;
+}
+
+#clearBtn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  margin-right: 10px;
+  cursor: pointer;
+}
+#clearBtn:hover {
+  color: #ff4d4d;
+}
+#uploadPdfBtn {
+  background: linear-gradient(90deg,#6e4ef7,#3bb0f2);
+  color: #fff;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.98rem;
+  transition: transform 0.08s ease;
+}
+
+#uploadPdfBtn:hover {
+  background: #6246c4;
+}
+.message.user .message-content {
+  background: #0d6efd;  /* bright blue */
+  color: #fff;
+  border-radius: 10px 10px 2px 10px;
+  margin-left: auto;
+}
+
+/* Top uploader bar */
+div[style^="padding:12px"] {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+#topFileInput {
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+#topUploadBtn {
+  background: #10b981; /* green */
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#topUploadBtn:hover { background: #0ea76f; }
+
+#topFileHint { color: #9aa4b2; }
+
+/* file status inside popup */
+.file-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#clearFileBtn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px 12px;
+}
+#clearFileBtn:hover { background: rgba(255,255,255,0.03); }
+
+/* small responsive tweaks */
+@media (max-width: 720px) {
+  .chatbot-popup { width: 92%; right: 4%; bottom: 80px; height: 70vh; }
+  .chat-window { padding: 10px; }
+}
+

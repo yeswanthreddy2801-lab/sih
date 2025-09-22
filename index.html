@@ -1,0 +1,84 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini AI Chatbot</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Top file uploader -->
+  <div style="padding:12px; background:#f7f7f7; display:flex; gap:8px; align-items:center;">
+    <label for="topFileInput" style="font-weight:600;">Upload document:</label>
+  <input type="file" id="topFileInput" accept=".pdf,.docx,.txt,.csv,.xlsx,.pptx,image/*" />
+    <button id="topUploadBtn">Upload</button>
+    <span id="topFileHint" style="color:#666; font-size:0.9rem; margin-left:8px">No file selected</span>
+  </div>
+
+  <!-- Chatbot trigger button -->
+  <div class="chatbot-trigger" id="chatbotTrigger">💬</div>
+
+  <!-- Chatbot popup -->
+  <div class="chatbot-popup" id="chatbotPopup">
+    <header class="chatbot-header">
+      <span>Gemini AI Chatbot</span>
+      <div class="chatbot-header-buttons">
+        <button id="clearBtn" title="Clear Chat">🗑️</button>
+        <button id="closeBtn" title="Close">&times;</button>
+      </div>
+    </header>
+
+    <!-- Chat window -->
+    <div class="chat-window" id="chatWindow">
+      <div class="message bot">
+        <div class="message-content">Hello! How can I help you today?</div>
+      </div>
+    </div>
+
+    <!-- Input section and file controls -->
+    <div class="chat-input-section">
+      <button id="uploadPdfBtn" title="Upload PDF">📄</button>
+      <button id="micBtn" title="Record voice">🎤</button>
+      <textarea id="messageInput" placeholder="Type your message..."></textarea>
+      <button id="sendBtn">Send</button>
+    </div>
+  <input type="file" id="pdfInput" accept=".pdf,.docx,.txt,.csv,.xlsx,.pptx,image/*" style="display: none;">
+    <div class="file-status" id="fileStatus" style="font-size:0.9rem; color:#666; padding:8px 12px;"></div>
+    <button id="clearFileBtn" style="font-size:0.9rem; margin-left:12px;">Clear Uploaded File</button>
+    <div style="padding:8px 12px; font-size:0.9rem; color:#9aa4b2; display:flex; gap:8px; align-items:center;">
+      <label style="font-size:0.9rem;">Auto-speak replies</label>
+      <input type="checkbox" id="autoSpeak" />
+    </div>
+    <div style="padding:8px 12px; font-size:0.9rem; color:#666; display:flex; gap:8px; align-items:center;">
+      <label for="langSelect" style="font-size:0.9rem;">Language</label>
+      <select id="langSelect" style="font-size:0.9rem;">
+        <option value="auto">Auto (browser)</option>
+        <option value="en-US">English (en-US)</option>
+        <option value="es-ES">Spanish (es-ES)</option>
+        <option value="fr-FR">French (fr-FR)</option>
+        <option value="hi-IN">Hindi (hi-IN)</option>
+        <option value="ar-SA">Arabic (ar-SA)</option>
+        <option value="zh-CN">Chinese (zh-CN)</option>
+        <option value="pt-BR">Portuguese (pt-BR)</option>
+      </select>
+    </div>
+
+    <!-- Microphone controls -->
+    <div style="padding:8px 12px; display:flex; gap:8px; align-items:center;">
+        <div id="micStatus" style="color:#666; font-size:0.9rem; min-width:180px;">Mic: unknown</div>
+        <select id="micSelect" style="font-size:0.9rem;">
+          <option value="">Default microphone</option>
+        </select>
+        <div style="flex:1;">
+          <div id="micMeter" style="height:8px; background:#eee; border-radius:4px; overflow:hidden;">
+            <div id="micLevel" style="width:0%; height:100%; background:linear-gradient(90deg,#4caf50,#8bc34a);"></div>
+          </div>
+        </div>
+    </div>
+
+
+  <script src="./index.js"></script>
+</body>
+</html>

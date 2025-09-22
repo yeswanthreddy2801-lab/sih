@@ -1,0 +1,20 @@
+## Netlify configuration
+## This project currently contains a full Node/Express server (server.js).
+## To deploy on Netlify you have two main options:
+## 1) Convert the backend endpoints to Netlify Functions and place them under `netlify/functions/`.
+##    The redirect below will route `/api/*` to the matching function.
+## 2) Host the Node backend elsewhere (Render, Vercel, Heroku) and change the frontend to call that backend.
+
+[build]
+  # What folder to publish (we keep project root so index.html is served)
+  publish = "."
+  # If you add a build step (e.g., bundling), set a command like "npm run build" here
+  command = ""
+  # Directory where Netlify Functions will live if you convert the endpoints
+  functions = "netlify/functions"
+
+[[redirects]]
+  # Route /api/* to Netlify Functions (if you create them)
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
